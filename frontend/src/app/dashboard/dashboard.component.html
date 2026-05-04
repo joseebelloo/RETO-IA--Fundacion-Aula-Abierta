@@ -1,0 +1,21 @@
+<h2>Dashboard</h2>
+
+<section>
+  <h3>Sedes</h3>
+  <div class="card" *ngFor="let sede of sedes">
+    <strong>{{ sede.nombre }}</strong><br>
+    <small>{{ sede.direccion }}</small>
+  </div>
+</section>
+
+<section>
+  <h3>Grupos</h3>
+  <div class="card" *ngFor="let grupo of grupos">
+    <strong>{{ grupo.nombre }}</strong><br>
+    Capacidad: {{ grupo.capacidad }}
+    <div class="ocupacion" *ngIf="ocupaciones[grupo.id]">
+      Ocupadas: {{ ocupaciones[grupo.id].ocupadas }} |
+      Disponibles: {{ ocupaciones[grupo.id].disponibles }}
+    </div>
+  </div>
+</section>

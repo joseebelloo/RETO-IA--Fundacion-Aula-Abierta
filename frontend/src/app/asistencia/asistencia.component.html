@@ -1,0 +1,61 @@
+<h2>Asistencia</h2>
+
+<section>
+  <h3>Registrar asistencia</h3>
+  <form (ngSubmit)="registrarAsistencia()">
+    <div>
+      <label>Grupo:</label><br>
+      <select [(ngModel)]="nuevaAsistencia.grupo_id" name="grupo_id" required>
+        <option [ngValue]="null">Seleccionar grupo</option>
+        <option *ngFor="let grupo of grupos" [ngValue]="grupo.id">
+          {{ grupo.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label>Menor:</label><br>
+      <select [(ngModel)]="nuevaAsistencia.menor_id" name="menor_id" required>
+        <option [ngValue]="null">Seleccionar menor</option>
+        <option *ngFor="let menor of menores" [ngValue]="menor.id">
+          {{ menor.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <div>
+      <label>Fecha:</label><br>
+      <input type="date" [(ngModel)]="nuevaAsistencia.fecha" name="fecha">
+    </div>
+
+    <div>
+      <label>
+        <input type="checkbox" [(ngModel)]="nuevaAsistencia.presente" name="presente">
+        Presente
+      </label>
+    </div>
+
+    <button type="submit">Registrar asistencia</button>
+  </form>
+</section>
+
+<section>
+  <h3>Consultar asistencias por grupo</h3>
+  <div>
+    <select [(ngModel)]="grupoConsulta" name="grupoConsulta">
+      <option [ngValue]="null">Seleccionar grupo</option>
+      <option *ngFor="let grupo of grupos" [ngValue]="grupo.id">
+        {{ grupo.nombre }}
+      </option>
+    </select>
+
+    <button (click)="consultarAsistencias()">Consultar</button>
+  </div>
+
+  <div class="card" *ngFor="let a of asistencias">
+    Grupo: {{ a.grupo_id }}<br>
+    Menor: {{ a.menor_id }}<br>
+    Fecha: {{ a.fecha }}<br>
+    Presente: {{ a.presente }}
+  </div>
+</section>

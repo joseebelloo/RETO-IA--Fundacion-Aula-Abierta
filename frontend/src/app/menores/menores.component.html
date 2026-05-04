@@ -1,0 +1,26 @@
+<h2>Menores</h2>
+
+<section>
+  <h3>Crear nuevo menor</h3>
+  <form (ngSubmit)="crearMenor()">
+    <div>
+      <label>Nombre:</label><br>
+      <input type="text" [(ngModel)]="nuevoMenor.nombre" name="nombre" required>
+    </div>
+
+    <div>
+      <label>Fecha nacimiento:</label><br>
+      <input type="date" [(ngModel)]="nuevoMenor.fecha_nacimiento" name="fecha_nacimiento">
+    </div>
+
+    <button type="submit">Crear menor</button>
+  </form>
+</section>
+
+<section>
+  <h3>Listado de menores</h3>
+  <div class="card" *ngFor="let menor of menores">
+    <strong>{{ menor.nombre }}</strong><br>
+    <small>Fecha nacimiento: {{ menor.fecha_nacimiento }}</small>
+  </div>
+</section>

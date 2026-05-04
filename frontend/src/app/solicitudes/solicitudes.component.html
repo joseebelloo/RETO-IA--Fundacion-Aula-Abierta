@@ -1,0 +1,43 @@
+<h2>Solicitudes</h2>
+
+<section>
+  <h3>Crear nueva solicitud</h3>
+  <form (ngSubmit)="crearSolicitud()">
+    <div>
+      <label>Menor:</label><br>
+      <select [(ngModel)]="nuevaSolicitud.menor_id" name="menor_id" required>
+        <option [ngValue]="null">Seleccionar menor</option>
+        <option *ngFor="let menor of menores" [ngValue]="menor.id">
+          {{ menor.nombre }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit">Crear solicitud</button>
+  </form>
+</section>
+
+<section>
+  <h3>Listado de solicitudes</h3>
+  <div class="card" *ngFor="let solicitud of solicitudes">
+    <strong>ID {{ solicitud.id }}</strong><br>
+    Menor ID: {{ solicitud.menor_id }}<br>
+    Estado: <strong>{{ solicitud.estado }}</strong>
+
+    <div style="margin-top:10px;">
+      <button (click)="cambiarEstado(solicitud, 'aceptada')">Aceptar</button>
+      <button (click)="cambiarEstado(solicitud, 'rechazada')">Rechazar</button>
+    </div>
+
+    <div *ngIf="solicitud.estado === 'aceptada'" style="margin-top:10px;">
+      <select [(ngModel)]="grupoAsignacion[solicitud.id]" name="grupo">
+        <option [ngValue]="null">Seleccionar grupo</option>
+        <option *ngFor="let grupo of grupos" [ngValue]="grupo.id">
+          {{ grupo.nombre }}
+        </option>
+      </select>
+
+      <button (click)="asignar(solicitud)">Asignar a grupo</button>
+    </div>
+  </div>
+</section>
